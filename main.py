@@ -31,6 +31,12 @@ def validate(entry: str) -> None:
         raise ValueError("entry must have no stray whitespace")
     if not entry.endswith("."):
         raise ValueError("entry must be one complete sentence")
+    # The gate reads UTF-8 text; fail locally on anything that
+    # would not survive that round trip byte for byte.
+    if entry.encode("utf-8").decode("utf-8") != entry:
+        raise ValueError("entry must round-trip as UTF-8")
+    if len(entry.split()) < 5:
+        raise ValueError("entry must be a full excuse, not a fragment")
 
 
 def emit() -> Path:
